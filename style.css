@@ -465,3 +465,15 @@ body[data-scene=morpankh] .intro{text-shadow:0 2px 6px #050419,0 0 16px #050419}
 .gift p[role=status]{color:#ebce90}
 
 @supports not (height:100svh){body, #draw{min-height:100vh}}
+
+.controls{flex-wrap:wrap}
+#backup,.guest button,.poster button,.poster a{padding:10px 16px;min-height:44px;display:inline-block}
+.guest [hidden]{display:none!important}
+.credit,.poster p{font-size:13px;line-height:1.8;color:#bfae91;text-align:center;margin:22px auto 10px}
+.guest{text-align:center;animation:guestIn .55s ease-out}
+.guest p{line-height:1.9;margin:16px auto}
+dialog.poster{width:min(94vw,520px);max-height:92dvh;overflow:auto;text-align:center;padding:16px;background:#121920;color:#edd9af}
+.poster a{color:inherit}.poster img{display:block;width:100%;user-select:auto;-webkit-touch-callout:default}
+@keyframes guestIn{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.guest{animation:none}}
+@media(max-width:600px){#subjects{--columns:4}#modal .controls button{font-size:14px;min-width:0;padding:0 10px;letter-spacing:0;flex:1 1 auto}#modal .controls{gap:6px}.guest p{font-size:15px}.guest .credit{font-size:12px}#backup,#forge{margin:10px 3px}}

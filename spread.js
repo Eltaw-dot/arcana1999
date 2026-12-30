@@ -121,7 +121,7 @@ function spreadResult(record,fresh){
   }
   buttons.forEach((b,i)=>b.onclick=()=>present(i));
   trio.forEach((b,i)=>b.onclick=()=>present(current,i===active?-1:i));
-  present(0);
+  present(0);addPoster(group);
   if(fresh){
     $('#repeat').onclick=()=>{modal.close();$('#shuffle').click()};
     $('#album').onclick=()=>{modal.close();filter=-1;location.hash='collection'};

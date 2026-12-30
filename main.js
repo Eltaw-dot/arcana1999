@@ -181,7 +181,7 @@ function face(id,tier,rev=0){
     return `<span aria-hidden="true" class="face artwork ${edition.style} tier${tier} ${rev?'reversed':''} ${overhang?'extended':''}"><span class="print" style="--picture:url('${custom}');${overhang?edition.frame:''}"><img alt="" src="${custom}"></span></span>`;
   }
   const d=deck[id],color=['#dac8a6','#ade1df','#efd280','#fff3d6'][tier];
-  const plate=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 380" preserveAspectRatio="none">
+  const plate=`<svg xmlns="http://www.w3.org/2000/svg" width="660" height="1140" viewBox="0 0 220 380" preserveAspectRatio="none">${etching(id,tier)}
   <g stroke="${color}" fill="none">
   <rect x="2" y="2" width="216" height="376" stroke-width="4" rx="9"/>
   <rect x="10" y="10" width="200" height="360" rx="5"/>
@@ -220,7 +220,7 @@ function reading(entry,mode){
   <div class="controls">${fresh?'<button class="gold" id="again">再抽一次</button><button class="neutral" id="album">查看收藏</button>':
   `<button class="neutral" id="other">查看${rev?'正':'逆'}位</button><button class="gold" id="back">返回${album?'收藏':'记录'}</button>`}</div>
   </div></div>`);
-  if(album)cardOptions(id,tier);
+  if(album)cardOptions(id,tier);else addPoster([entry]);
   if(fresh){
     $('#again').onclick=()=>{modal.close();$('#shuffle').click()};
     $('#album').onclick=()=>{modal.close();filter=-1;location.hash='collection'};
@@ -337,7 +337,7 @@ function selectSubject(id){
 $$('#subjects button').forEach(b=>b.onclick=()=>selectSubject(+b.dataset.subject));
 function paintPreview(){
   $('#exhibit').innerHTML=face(subject,variant,+upsideDown);
-  $('#edition').textContent=tiers[variant]+' · '+['白色哑光',editions.get(subject).trim,'立体破框','动态流光'][variant];
+  $('#edition').textContent=tiers[variant]+' · '+['白色哑光',editions.get(subject).trim,subject!=null&&editions.get(subject).style==='etching'?'星纹浮雕':'立体破框','动态流光'][variant];
   $$('#variants button').forEach((b,i)=>b.setAttribute('aria-pressed',i===variant));
   $('#orientation').textContent=upsideDown?'查看正位':'查看逆位';
   $('#motion').hidden=variant!==3;
