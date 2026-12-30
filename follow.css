@@ -1,0 +1,22 @@
+.follow[open]{display:flex;flex-direction:column;width:min(94vw,620px);height:min(88vh,740px);height:min(90dvh,740px);padding:0;background:linear-gradient(145deg,#1c3035,#12181e 60%);color:#eee4d2;text-align:left;border:1px solid #ac9365}
+.follow header,.follow .ask{position:static;display:block;padding:15px 20px;background:#0e171bbd;flex:none}
+.follow header{display:flex;justify-content:space-between;align-items:center;min-height:0;height:auto;width:auto;color:#ebcf99;font-size:20px}
+.follow .thread{position:relative;overflow:auto;flex:1;padding:16px 20px;line-height:1.8;white-space:pre-line}
+.follow article{padding:12px 0;border-bottom:1px solid #ddc89944}
+.follow strong{display:block;color:#f4d498}
+.follow p{margin:5px 0;font-size:16px;line-height:1.8}
+.follow small{color:#c4bda9;font-size:12px}
+.follow .ask>div{display:flex;gap:5px;margin-bottom:8px}
+.follow button{font:inherit;font-size:14px;padding:8px 2px;color:#e8d8bc;border:1px solid #ae976755;background:#ffffff06;flex:1;cursor:pointer}
+.follow header button{flex:none;border:0;background:none}
+.follow button:hover,.follow button[aria-pressed=true]{background:#e1c38f;color:#152128}
+.follow .choices{flex-wrap:wrap}
+.follow .choices button{flex:1 1 46%}
+@media(max-width:600px),(max-height:600px){.follow .ask,.follow header,.follow .thread{padding:10px}.follow .ask{max-height:48dvh;overflow:auto}.follow button{font-size:13px}.follow .targets button{font-size:12px}}
+.follow form{display:flex;gap:8px;margin:8px 0}
+.follow textarea{min-width:0;flex:1;background:#081113;color:#fff4db;border:1px solid #ad9660;padding:9px;font:16px/1.5 inherit;font-size:16px;resize:vertical}
+.follow form button{flex:0 0 60px;background:#dfc48f;color:#152128}
+.follow button:disabled{opacity:.5}
+.follow .choices{overflow-x:auto;flex-wrap:nowrap}
+.follow .choices button{flex:0 0 auto;padding:6px 10px}
+.follow article{overflow-wrap:anywhere}

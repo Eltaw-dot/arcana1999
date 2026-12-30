@@ -44,7 +44,7 @@ function guestStart(){
  modal.addEventListener('close',()=>{try{localStorage.setItem(key+'.intro','1')}catch{}},{once:true})
 }
 addEventListener('DOMContentLoaded',guestStart)
-function addPoster(cards){
+function addPoster(cards){followUp(cards);
  const button=document.createElement('button');button.className='neutral';button.textContent='生成分享图';inside.querySelector('.controls').append(button)
  button.onclick=async()=>{
  button.disabled=true
@@ -94,3 +94,4 @@ function etching(id,tier){
  <circle cx="110" cy="180" r="55" fill="#111a2b" fill-opacity=".8"/>
  ${Array.from({length:75},(_,i)=>'<circle cx="'+(25+i*71%170)+'" cy="'+(69+i*i*17%216)+'" r=".5"/>').join('')}</g>`
 }
+
